@@ -9,23 +9,31 @@ class ButtonKeyPad extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(5),
-      child: InkWell(
-        onTap: () => {onTap(label)},
-        borderRadius: BorderRadius.circular(20),
-        child: Ink(
-          width: 100,
-          height: 100,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () => {onTap(label)},
+          borderRadius: BorderRadius.circular(20),
+          child: Ink(
+            width: 120,
+            height: 90,
 
-          decoration: BoxDecoration(
-            color: (label is int
-                ? theme.backgroundButtonsFlutuant
-                : theme.primary.withAlpha(150)),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Center(
-            child: Text(
-              label.toString(),
-              style: TextStyle(fontSize: 50, color: theme.iconsButtonsFlutuant),
+            decoration: BoxDecoration(
+              color: (label is int
+                  ? ThemeApp.escurecer(theme.backgroundAnalytics, 0.1)
+                  : ThemeApp.escurecer(theme.primary, 0.05)),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Center(
+              child: Text(
+                label.toString(),
+                style: TextStyle(
+                  fontSize: 40,
+                  color: (label is int
+                      ? theme.background
+                      : theme.iconsButtonsFlutuant),
+                ),
+              ),
             ),
           ),
         ),
