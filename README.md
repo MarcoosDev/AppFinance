@@ -1,6 +1,6 @@
 # App Financeiro
 
-Projeto pessoal desenvolvido com Flutter com dois objetivos: praticar e aprofundar meus conhecimentos no desenvolvimento de aplicativos e me ajudar a organizar minhas finanças.
+Projeto pessoal desenvolvido com Flutter com dois objetivos: praticar e aprofundar meus conhecimentos no desenvolvimento de aplicativos e me ajudar a organizar minhas finanças, em desenvolvimento.
 
 ## Objetivo
 

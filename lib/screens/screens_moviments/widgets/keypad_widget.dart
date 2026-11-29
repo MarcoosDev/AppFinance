@@ -22,7 +22,7 @@ class _KeypadWidgetState extends State<KeypadWidget> {
       children: [
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          reverse: true, // mantém o final (últimos dígitos) visível
+          reverse: true,
           physics: const BouncingScrollPhysics(),
           child: Text(
             _fmt.format(widget.centavos / 100),
