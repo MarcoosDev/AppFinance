@@ -108,6 +108,13 @@ class ThemeApp {
         .withLightness((hsl.lightness - quanto).clamp(0.0, 1.0))
         .toColor();
   }
+
+  static Color clarear(Color cor, [double quanto = 0.15]) {
+    final hsl = HSLColor.fromColor(cor);
+    return hsl
+        .withLightness((hsl.lightness + quanto).clamp(0.0, 1.0))
+        .toColor();
+  }
 }
 
 ColorTheme get theme => ThemeApp.theme;
