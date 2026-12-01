@@ -22,7 +22,7 @@ class ButtonKeyPad extends StatelessWidget {
                 color: (label is IconData
                     ? (label == Icons.delete
                           ? ThemeApp.clarear(Colors.red, 0.01)
-                          : ThemeApp.escurecer(theme.primary, 0.05))
+                          : theme.background)
                     : ThemeApp.escurecer(theme.backgroundAnalytics, 0.1)),
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -41,7 +41,7 @@ class ButtonKeyPad extends StatelessWidget {
                     : Icon(
                         label,
                         size: 40,
-                        color: ThemeApp.clarear(theme.backgroundAnalytics, 0.1),
+                        color: ThemeApp.clarear(theme.text2, 0.1),
                       )),
               ),
             ),

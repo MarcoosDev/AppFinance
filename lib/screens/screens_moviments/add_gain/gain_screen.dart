@@ -18,7 +18,7 @@ class _GainScreenState extends State<GainScreen> {
       if (mudanca == Icons.delete) {
         setState(() => centavos = 0);
         return;
-      } else if (mudanca == Icons.keyboard_return) {
+      } else if (mudanca == Icons.arrow_right_alt) {
         us.adicionarSaldo(centavos.toDouble() / 100);
         GoRouter.of(context).pop();
         return;
@@ -36,10 +36,10 @@ class _GainScreenState extends State<GainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: theme.background,
+        backgroundColor: ThemeApp.escurecer(theme.primary, 0.01),
         iconTheme: IconThemeData(color: theme.iconsButtonsFlutuant),
       ),
-      backgroundColor: theme.background,
+      backgroundColor: ThemeApp.escurecer(theme.primary, 0.01),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return SingleChildScrollView(

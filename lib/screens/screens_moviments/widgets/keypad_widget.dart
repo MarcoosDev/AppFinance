@@ -35,7 +35,7 @@ class _KeypadWidgetState extends State<KeypadWidget> {
                 style: TextStyle(
                   fontSize: 50,
                   color: theme.iconsButtonsFlutuant,
-                  fontFamily: "Prompt",
+                  fontFamily: "TitanOne",
                 ),
               ),
             ),
@@ -55,6 +55,28 @@ class _KeypadWidgetState extends State<KeypadWidget> {
                 Row(
                   children: [
                     Expanded(
+                      child: ButtonKeyPad(
+                        label: Icons.delete,
+                        onTap: widget.onTap,
+                      ),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(
+                        label: Icons.backspace,
+                        onTap: widget.onTap,
+                      ),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(
+                        label: Icons.keyboard_return,
+                        onTap: widget.onTap,
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
                       child: ButtonKeyPad(label: 9, onTap: widget.onTap),
                     ),
                     Expanded(
@@ -62,12 +84,6 @@ class _KeypadWidgetState extends State<KeypadWidget> {
                     ),
                     Expanded(
                       child: ButtonKeyPad(label: 7, onTap: widget.onTap),
-                    ),
-                    Expanded(
-                      child: ButtonKeyPad(
-                        label: Icons.backspace,
-                        onTap: widget.onTap,
-                      ),
                     ),
                   ],
                 ),
@@ -82,12 +98,6 @@ class _KeypadWidgetState extends State<KeypadWidget> {
                     Expanded(
                       child: ButtonKeyPad(label: 4, onTap: widget.onTap),
                     ),
-                    Expanded(
-                      child: ButtonKeyPad(
-                        label: Icons.delete,
-                        onTap: widget.onTap,
-                      ),
-                    ),
                   ],
                 ),
                 Row(
@@ -101,18 +111,18 @@ class _KeypadWidgetState extends State<KeypadWidget> {
                     Expanded(
                       child: ButtonKeyPad(label: 1, onTap: widget.onTap),
                     ),
-                    Expanded(
-                      child: ButtonKeyPad(
-                        label: Icons.keyboard_return,
-                        onTap: widget.onTap,
-                      ),
-                    ),
                   ],
                 ),
                 Row(
                   children: [
                     Expanded(
                       child: ButtonKeyPad(label: 0, onTap: widget.onTap),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(
+                        label: Icons.arrow_right_alt,
+                        onTap: widget.onTap,
+                      ),
                     ),
                   ],
                 ),
