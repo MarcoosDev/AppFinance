@@ -14,11 +14,11 @@ class GainScreen extends StatefulWidget {
 class _GainScreenState extends State<GainScreen> {
   int centavos = 0;
   void _alterarVisor(Object mudanca) {
-    if (mudanca is String) {
-      if (mudanca == "CE") {
+    if (mudanca is IconData) {
+      if (mudanca == Icons.delete) {
         setState(() => centavos = 0);
         return;
-      } else if (mudanca == "->") {
+      } else if (mudanca == Icons.keyboard_return) {
         us.adicionarSaldo(centavos.toDouble() / 100);
         GoRouter.of(context).pop();
         return;

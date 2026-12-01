@@ -14,11 +14,11 @@ class ExpenseScreen extends StatefulWidget {
 class _ExpenseScreenState extends State<ExpenseScreen> {
   int centavos = 0;
   void _alterarVisor(Object mudanca) {
-    if (mudanca is String) {
-      if (mudanca == "CE") {
+    if (mudanca is IconData) {
+      if (mudanca == Icons.delete) {
         setState(() => centavos = 0);
         return;
-      } else if (mudanca == "->") {
+      } else if (mudanca == Icons.keyboard_return) {
         us.removerSaldo(centavos.toDouble() / 100);
         GoRouter.of(context).pop();
         return;
@@ -44,10 +44,11 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
         builder: (context, constraints) {
           return SingleChildScrollView(
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: Center(
-                child: KeypadWidget(centavos: centavos, onTap: _alterarVisor),
+              constraints: BoxConstraints(
+                minHeight: constraints.maxHeight,
+                minWidth: constraints.maxWidth,
               ),
+              child: KeypadWidget(centavos: centavos, onTap: _alterarVisor),
             ),
           );
         },

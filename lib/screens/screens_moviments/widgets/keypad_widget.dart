@@ -20,61 +20,100 @@ class _KeypadWidgetState extends State<KeypadWidget> {
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: 60,
       children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          reverse: true,
-          physics: const BouncingScrollPhysics(),
-          child: Text(
-            _fmt.format(widget.centavos / 100),
-            maxLines: 1,
-            softWrap: false,
-            style: TextStyle(
-              fontSize: 50,
-              color: theme.iconsButtonsFlutuant,
-              fontFamily: "Prompt",
+        Row(
+          spacing: 20,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              reverse: true,
+              physics: const BouncingScrollPhysics(),
+              child: Text(
+                _fmt.format(widget.centavos / 100),
+                maxLines: 1,
+                softWrap: false,
+                style: TextStyle(
+                  fontSize: 50,
+                  color: theme.iconsButtonsFlutuant,
+                  fontFamily: "Prompt",
+                ),
+              ),
             ),
-          ),
+          ],
         ),
+
         Container(
+          width: double.infinity,
           decoration: BoxDecoration(
             color: theme.backgroundAnalytics,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
           ),
           child: Padding(
             padding: const EdgeInsets.all(10),
             child: Column(
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    ButtonKeyPad(label: 9, onTap: widget.onTap),
-                    ButtonKeyPad(label: 8, onTap: widget.onTap),
-                    ButtonKeyPad(label: 7, onTap: widget.onTap),
-                  ],
-                ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ButtonKeyPad(label: 6, onTap: widget.onTap),
-                    ButtonKeyPad(label: 5, onTap: widget.onTap),
-                    ButtonKeyPad(label: 4, onTap: widget.onTap),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ButtonKeyPad(label: 3, onTap: widget.onTap),
-                    ButtonKeyPad(label: 2, onTap: widget.onTap),
-                    ButtonKeyPad(label: 1, onTap: widget.onTap),
+                    Expanded(
+                      child: ButtonKeyPad(label: 9, onTap: widget.onTap),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(label: 8, onTap: widget.onTap),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(label: 7, onTap: widget.onTap),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(
+                        label: Icons.backspace,
+                        onTap: widget.onTap,
+                      ),
+                    ),
                   ],
                 ),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    ButtonKeyPad(label: "CE", onTap: widget.onTap),
-                    ButtonKeyPad(label: 0, onTap: widget.onTap),
-                    ButtonKeyPad(label: "->", onTap: widget.onTap),
+                    Expanded(
+                      child: ButtonKeyPad(label: 6, onTap: widget.onTap),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(label: 5, onTap: widget.onTap),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(label: 4, onTap: widget.onTap),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(
+                        label: Icons.delete,
+                        onTap: widget.onTap,
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ButtonKeyPad(label: 3, onTap: widget.onTap),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(label: 2, onTap: widget.onTap),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(label: 1, onTap: widget.onTap),
+                    ),
+                    Expanded(
+                      child: ButtonKeyPad(
+                        label: Icons.keyboard_return,
+                        onTap: widget.onTap,
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ButtonKeyPad(label: 0, onTap: widget.onTap),
+                    ),
                   ],
                 ),
               ],
