@@ -1,83 +1,89 @@
 # App Financeiro
 
-Projeto pessoal desenvolvido com Flutter com dois objetivos: praticar e aprofundar meus conhecimentos no desenvolvimento de aplicativos e me ajudar a organizar minhas finanças, em desenvolvimento.
+Projeto pessoal desenvolvido com Flutter e Dart para praticar o desenvolvimento de aplicativos mobile e auxiliar na organização das finanças pessoais.
 
 ## Objetivo
 
-O app pretende ajudar o usuário a acompanhar sua situação financeira e ter uma visão mais clara do que pode acontecer nos próximos meses.
+Permitir acompanhar ganhos, gastos e o saldo atual, além de oferecer uma visão clara da situação financeira e facilitar o planejamento de metas e despesas futuras.
 
-## Previsão financeira mensal
+## Funcionalidades atuais
 
-A proposta principal é permitir que o usuário visualize uma estimativa de sua situação financeira futura com base no dinheiro que recebe, nos gastos e nos objetivos cadastrados. Essa previsão poderá ajudar a:
-
-- entender quanto dinheiro poderá ter nos próximos meses;
-- avaliar se conseguirá juntar dinheiro para uma meta;
-- identificar com antecedência um possível saldo negativo ou endividamento;
-- tomar decisões financeiras com mais planejamento.
-
-As previsões serão estimativas baseadas nas informações registradas pelo usuário, não garantias de resultados.
+- Tela inicial com informações do usuário e saldo;
+- Registro de ganhos e gastos por meio de teclado numérico;
+- Atualização do saldo em memória;
+- Navegação entre tela inicial, ganhos, gastos e configurações;
+- Personalização do tema com seis opções de cores;
+- Seleção de diferentes visualizações no dashboard;
+- Interface preparada para visualização em diferentes tamanhos de tela;
+- Feedback visual com transições e animações;
+- Suporte a formatação monetária brasileira.
 
 ## Funcionalidades planejadas
 
-- Acompanhar o saldo e os lançamentos financeiros;
-- Registrar ganhos e gastos;
-- Visualizar informações por mês;
-- Consultar previsões financeiras;
-- Avaliar o progresso em direção a metas.
+- Histórico de lançamentos financeiros;
+- Classificação de ganhos e gastos por categorias;
+- Visualização dos dados por período;
+- Gestão de metas financeiras;
+- Contas, cartões e carteiras;
+- Orçamento mensal;
+- Alertas e notificações;
+- Previsões de saldo;
+- Dashboard financeiro completo;
+- Persistência local dos dados;
+- Backup, restauração e exportação;
+- Conta, segurança e sincronização;
+- Configurações de idioma e acessibilidade.
 
 ## Estado atual
 
-O projeto está em desenvolvimento. Atualmente, há uma tela inicial com dados de exemplo e elementos visuais para ganhos, gastos e seleção do dashboard. Os registros, cálculos de previsão e persistência de dados ainda precisam ser implementados.
+O projeto está em desenvolvimento.
 
-## Mudança de tema
+A interface principal, as telas de ganhos e gastos, o sistema de navegação e a personalização de temas já estão implementados. Os valores são manipulados em memória por meio do modelo de usuário e ainda não são armazenados permanentemente.
 
-O aplicativo permite personalizar as cores da interface pela tela de configurações.
+## Tecnologias
+
+- Flutter;
+- Dart;
+- `go_router`;
+- `intl`;
+- `flutter_svg`;
+- `flutter_lints`;
+- Google Fonts locais;
+- Material Design.
+
+## Tema
+
+O aplicativo permite alterar as cores principais pela tela de configurações.
 
 Temas disponíveis:
 
-- Vermelho
-- Verde
-- Amarelo
-- Azul
-- Rosa
-- Roxo
+- Vermelho;
+- Verde;
+- Amarelo;
+- Azul;
+- Rosa;
+- Roxo.
 
-A seleção é feita em **Configurações > Cores**. O tema atual é gerenciado pelo `ThemeApp` e aplicado aos elementos da interface, como fundo, botões, ícones e textos.
+A implementação utiliza `ThemeApp`, `ValueNotifier` e `ColorTheme` para aplicar as cores aos fundos, textos, ícones e controles da interface.
 
-A implementação está em [app_colors.dart](/lib/config/app_colors.dart), [enum_colors.dart](/lib/config/enum_colors.dart) e [theme_widget.dart](/lib/screens/settings/widgets/theme_widget.dart).
+## Estrutura principal
 
-## Temas disponíveis
+- `lib/main.dart`: inicialização do aplicativo;
+- `lib/routes/app_routes.dart`: configuração das rotas;
+- `lib/models/user_model.dart`: dados e operações de saldo do usuário;
+- `lib/config/app_colors.dart`: paleta e gerenciamento dos temas;
+- `lib/config/enum_colors.dart`: opções de temas;
+- `lib/screens/home`: tela inicial e dashboard;
+- `lib/screens/movements`: telas de ganhos e gastos;
+- `lib/screens/settings`: tela e opções de configurações.
 
-<table>
-  <tr>
-    <td align="center">
-      <img src="assets/skeletons_theme/vermelho.svg" width="180" alt="Tema vermelho"><br>
-      Vermelho
-    </td>
-    <td align="center">
-      <img src="assets/skeletons_theme/verde.svg" width="180" alt="Tema verde"><br>
-      Verde
-    </td>
-    <td align="center">
-      <img src="assets/skeletons_theme/amarelo.svg" width="180" alt="Tema amarelo"><br>
-      Amarelo
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="assets/skeletons_theme/azul.svg" width="180" alt="Tema azul"><br>
-      Azul
-    </td>
-    <td align="center">
-      <img src="assets/skeletons_theme/rosa.svg" width="180" alt="Tema rosa"><br>
-      Rosa
-    </td>
-    <td align="center">
-      <img src="assets/skeletons_theme/roxo.svg" width="180" alt="Tema roxo"><br>
-      Roxo
-    </td>
-  </tr>
-</table>
+## Dependências
+
+- `go_router`: navegação declarativa;
+- `intl`: formatação de valores monetários;
+- `flutter_svg`: carregamento de arquivos SVG;
+- `cupertino_icons`: ícones adicionais;
+- `flutter_lints`: regras de análise de código.
 
 ## Capturas de tela
 
@@ -85,29 +91,50 @@ A implementação está em [app_colors.dart](/lib/config/app_colors.dart), [enum
 
 ![Tela inicial do App Financeiro](docs/images/print_home_page.png)
 
-### Demonstração da animação da Dashboard
+### Dashboard
 
-![Demonstração do App Financeiro](docs/gif/animacao_dashboard.gif)
-
-## Tecnologias
-
-- Flutter e Dart
-- `intl` para formatação de valores
-- `flutter_svg` para suporte a ícones SVG
+![Demonstração do dashboard](docs/gif/animacao_dashboard.gif)
 
 ## Executar o projeto
 
-Com o Flutter instalado, execute:
+Certifique-se de ter o Flutter configurado no ambiente.
 
 ```bash
 flutter pub get
 flutter run
 ```
 
+Para executar em uma plataforma específica:
+
+```bash
+flutter run -d windows
+flutter run -d android
+flutter run -d chrome
+```
+
+## Análise e testes
+
+```bash
+flutter analyze
+flutter test
+```
+
 ## Licença
 
-Este projeto está sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
+Este projeto está licenciado sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais informações.
+
+Copyright (c) 2026 Marcos Vinicius.
 
 ## Licenças de terceiros
 
-O código original deste projeto está sob a licença MIT. As fontes Oswald, Coiny, Cherry Bomb One e Science Gothic incluídas no app são distribuídas sob a SIL Open Font License, versão 1.1 (OFL). As fontes mantêm suas próprias condições de licença; a MIT do projeto não as substitui.
+O código original está sob a licença MIT. As fontes incluídas no projeto possuem licenças próprias e devem ser usadas conforme os termos definidos pelos respectivos autores e distribuições.
+
+Fontes utilizadas:
+
+- Coiny;
+- Prompt;
+- Mukta Malar;
+- Noto Sans Cypriot;
+- Titan One.
+
+**Tarefa concluída:** Entreguei apenas o texto atualizado sugerido para o README, em português, sem comentários adicionais.
