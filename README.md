@@ -136,5 +136,3 @@ Fontes utilizadas:
 - Mukta Malar;
 - Noto Sans Cypriot;
 - Titan One.
-
-**Tarefa concluída:** Entreguei apenas o texto atualizado sugerido para o README, em português, sem comentários adicionais.
