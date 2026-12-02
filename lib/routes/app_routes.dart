@@ -1,8 +1,8 @@
 import 'package:app_financeiro_autoral/models/user_model.dart';
 import 'package:app_financeiro_autoral/config/enum_colors.dart';
-import 'package:app_financeiro_autoral/screens/screens_moviments/add_expense/expense_screen.dart';
+import 'package:app_financeiro_autoral/screens/movements/expense_screen.dart';
 import 'package:app_financeiro_autoral/screens/home/home_page.dart';
-import 'package:app_financeiro_autoral/screens/screens_moviments/add_gain/gain_screen.dart';
+import 'package:app_financeiro_autoral/screens/movements/gain_screen.dart';
 import 'package:app_financeiro_autoral/screens/settings/settings.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
