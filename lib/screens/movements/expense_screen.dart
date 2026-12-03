@@ -13,6 +13,8 @@ class ExpenseScreen extends StatefulWidget {
 }
 
 class _ExpenseScreenState extends State<ExpenseScreen> {
+  final _fmt = NumberFormat.currency(locale: 'pt_BR', symbol: 'R\$');
+
   int centavos = 0;
   void _alterarVisor(Object mudanca) {
     if (mudanca is IconData) {
@@ -21,8 +23,12 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
         return;
       } else if (mudanca == Icons.arrow_right_alt) {
         us.removerSaldo(centavos.toDouble() / 100);
+
         GoRouter.of(context).pop();
         return;
+      } else if (mudanca == Icons.backspace) {
+        int sald = (us.saldoInicial / 10).toInt();
+        us.saldoInicial = sald.toDouble();
       }
     }
 
@@ -35,14 +41,12 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final _fmt = NumberFormat.currency(locale: 'pt_BR', symbol: 'R\$');
-
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeApp.escurecer(theme.primary, 0.01),
+        backgroundColor: ThemeApp.escurecer(theme.primary, 0.1),
         iconTheme: IconThemeData(color: theme.iconsButtonsFlutuant),
       ),
-      backgroundColor: ThemeApp.escurecer(theme.primary, 0.01),
+      backgroundColor: ThemeApp.escurecer(theme.primary, 0.1),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return Column(

@@ -47,12 +47,6 @@ class _KeypadWidgetState extends State<KeypadWidget> {
                         onTap: widget.onTap,
                       ),
                     ),
-                    Expanded(
-                      child: ButtonKeyPad(
-                        label: Icons.keyboard_return,
-                        onTap: widget.onTap,
-                      ),
-                    ),
                   ],
                 ),
                 Row(

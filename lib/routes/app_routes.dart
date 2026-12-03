@@ -9,7 +9,7 @@ import 'package:go_router/go_router.dart';
 
 UserModel us = UserModel(
   name: "Livia Sophia",
-  saldoInicial: (1000),
+  saldoInicial: (1520),
   corThema: OptionsColor.roxo,
 ); //Isso é temporario
 
@@ -23,7 +23,7 @@ GoRouter router = GoRouter(
     GoRoute(
       path: "/expense",
       pageBuilder: (context, state) => CustomTransitionPage(
-        key: state.pageKey, // ← adicione isto
+        key: state.pageKey,
         child: const ExpenseScreen(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           final curva = CurvedAnimation(
@@ -44,7 +44,28 @@ GoRouter router = GoRouter(
     GoRoute(
       path: "/gain",
       pageBuilder: (context, state) => CustomTransitionPage(
-        key: state.pageKey, // ← adicione isto
+        key: state.pageKey,
+        child: const GainScreen(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          final curva = CurvedAnimation(
+            parent: animation,
+            curve: Curves.easeOutCubic,
+            reverseCurve: Curves.easeInCubic,
+          );
+          return SlideTransition(
+            position: Tween(
+              begin: const Offset(0, 1),
+              end: Offset.zero,
+            ).animate(curva),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: "/notifications",
+      pageBuilder: (context, state) => CustomTransitionPage(
+        key: state.pageKey,
         child: const GainScreen(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           final curva = CurvedAnimation(
