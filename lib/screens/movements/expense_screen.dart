@@ -14,30 +14,7 @@ class ExpenseScreen extends StatefulWidget {
 
 class _ExpenseScreenState extends State<ExpenseScreen> {
   final _fmt = NumberFormat.currency(locale: 'pt_BR', symbol: 'R\$');
-
   int centavos = 0;
-  void _alterarVisor(Object mudanca) {
-    if (mudanca is IconData) {
-      if (mudanca == Icons.delete) {
-        setState(() => centavos = 0);
-        return;
-      } else if (mudanca == Icons.arrow_right_alt) {
-        us.removerSaldo(centavos.toDouble() / 100);
-
-        GoRouter.of(context).pop();
-        return;
-      } else if (mudanca == Icons.backspace) {
-        int sald = (us.saldoInicial / 10).toInt();
-        us.saldoInicial = sald.toDouble();
-      }
-    }
-
-    if (mudanca is int) {
-      final novo = centavos * 10 + mudanca;
-      if (novo > 99999999999) return;
-      setState(() => centavos = novo);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -76,5 +53,28 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
         },
       ),
     );
+  }
+
+  void _alterarVisor(Object mudanca) {
+    if (mudanca is IconData) {
+      if (mudanca == Icons.delete) {
+        setState(() => centavos = 0);
+        return;
+      } else if (mudanca == Icons.arrow_right_alt) {
+        us.removerSaldo(centavos.toDouble() / 100);
+
+        GoRouter.of(context).pop();
+        return;
+      } else if (mudanca == Icons.backspace) {
+        int sald = (us.saldoInicial / 10).toInt();
+        us.saldoInicial = sald.toDouble();
+      }
+    }
+
+    if (mudanca is int) {
+      final novo = centavos * 10 + mudanca;
+      if (novo > 99999999999) return;
+      setState(() => centavos = novo);
+    }
   }
 }
